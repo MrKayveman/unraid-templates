@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>AMS-Touch</Name>
+  <Repository>ghcr.io/mrkayveman/ams-touch:latest</Repository>
+  <TemplateURL>https://raw.githubusercontent.com/MrKayveman/unraid-templates/main/templates/ams-touch.xml</TemplateURL>
+  <Registry>https://github.com/MrKayveman/ams-touch/pkgs/container/ams-touch</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Project>https://mrkayveman.me/ams-touch/</Project>
+  <Support>https://github.com/MrKayveman/ams-touch/issues</Support>
+  <ReadMe>https://github.com/MrKayveman/ams-touch/blob/main/UNRAID-SETUP.md</ReadMe>
+  <Overview>Touch-first filament profile and color management for the Bambu Lab P1S with one original four-slot AMS. Requires a separate, running LinuxServer Bambu Studio container with Pelorus enabled, the Bambu Network plug-in installed, and a connected printer. Validated on x86-64 Unraid only. Native Windows Bambu Studio is unsupported. Optional read-only MQTT telemetry. After installation, open Settings in the authenticated WebUI to configure Studio and printer connection. Keep the printer idle, reserve the Bambu Studio GUI and review settings before applying. Independent community preview; not affiliated with Bambu Lab or LinuxServer.io.</Overview>
+  <Category>Tools:Utilities</Category>
+  <Beta>true</Beta>
+  <License>AGPL-3.0-only</License>
+  <Requires>LinuxServer Bambu Studio with Pelorus, a connected P1S and one original four-slot AMS. Prepare the dedicated appdata directory with ownership 10001:10001 before installation. Only WebUI credentials, port and appdata are configured here. Open the WebUI Settings after installation. See Read Me First.</Requires>
+  <Icon>https://raw.githubusercontent.com/MrKayveman/ams-touch/main/packaging/unraid/icon.svg</Icon>
+  <Screenshot>https://raw.githubusercontent.com/MrKayveman/ams-touch/main/screenshots/main-interface.png</Screenshot>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <ExtraParams>--cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>
+  <PostArgs>serve</PostArgs>
+  <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Default: 8080. Trusted LAN only; HTTP Basic authentication is not encrypted. Never forward to the internet. Use a trusted HTTPS reverse proxy when possible." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/ams-touch-unraid" Mode="rw" Description="Default: /mnt/user/appdata/ams-touch-unraid. Dedicated persistent directory. Create it and set owner 10001:10001 with mode 0700 before installing. Never share this path with an active Compose instance." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="WebUI username" Target="AMS_WEB_USER" Default="admin" Mode="" Description="Default: admin. Username for AMS-Touch itself." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="WebUI password" Target="AMS_WEB_PASSWORD" Default="" Mode="" Description="Default: blank. Choose a unique password of at least 12 characters for AMS-Touch. Do not reuse the Bambu Studio container WebUI password or Bambu Lab account password." Type="Variable" Display="always" Required="true" Mask="true"/>
+</Container>
